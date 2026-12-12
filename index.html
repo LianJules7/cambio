@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cambio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14213d">
+<style>
+:root{--keyink:#16202a;--page:#66717c;--radius:16px;--font:system-ui,sans-serif;--bg:#f4f1ea;--card:#fff;--ink:#16202a;--mute:#66717c;--accent:#0b7a63;--on:#fff;--key:#fff;--op:#e3eee9}
+@media (prefers-color-scheme:dark){:root{--keyink:#eef3f6;--page:#93a1ad;--bg:#0f1720;--card:#1a2531;--ink:#eef3f6;--mute:#93a1ad;--accent:#35c9a3;--on:#06231b;--key:#1a2531;--op:#1f3a36}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;touch-action:manipulation;user-select:none}
+main{height:100%;max-width:460px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+header button{color:var(--accent);font-weight:600;padding:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:8px 12px;min-height:74px;flex:1 1 0;max-height:96px}
+.row.active{border-color:var(--accent)}
+.code{width:120px;text-align:left;font-weight:700;font-size:18px;flex:none}
+.code small{display:block;font-weight:400;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val{flex:1;min-width:0;text-align:right;overflow:hidden}
+.val b{display:block;font-size:32px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val small{display:block;font-size:12px;color:var(--mute);min-height:15px}
+#ref{font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:3.6 1 0;min-height:0;grid-auto-rows:1fr}
+#pad button{background:var(--key);border-radius:14px;font-size:25px}
+#pad .op{background:var(--op);color:var(--accent);font-weight:600}
+#pad button:active{background:var(--accent);color:var(--on)}
+#pad .wide{grid-column:span 2}
+footer{text-align:center;font-size:10px}
+footer a{color:var(--mute)}
+dialog{border:0;border-radius:18px;background:#fff;color:#16202a;width:min(94vw,430px);height:80dvh;margin:auto;padding:12px}
+dialog[open]{display:flex;flex-direction:column;gap:8px}
+dialog::backdrop{background:#0009}
+#q{font:inherit;padding:12px;border-radius:12px;border:1px solid var(--mute);background:#fff;color:#16202a}
+#list{overflow:auto;flex:1}
+#list button{display:flex;gap:12px;width:100%;text-align:left;padding:13px 8px;border-bottom:1px solid #8884}
+#list b{width:44px}
+
+/* Temas */
+:root[data-theme=pasaporte]{--bg:#14213d;--card:#f7f0dd;--ink:#1c2541;--mute:#6d6a5c;--accent:#d4a53c;--on:#14213d;--key:#1f3058;--op:#2b3f6e;--keyink:#f7f0dd;--page:#d9d2bd;--radius:6px;--font:Georgia,"Times New Roman",serif}
+:root[data-theme=caribe]{--bg:linear-gradient(160deg,#7fe0d8,#d9f7ee 45%,#ffe9b8);--card:#ffffffd9;--ink:#07384a;--mute:#3f6b77;--accent:#ff6b57;--on:#fff;--key:#ffffffcc;--op:#ffd9cf;--keyink:#07384a;--page:#07384a;--radius:28px;--font:ui-rounded,system-ui,sans-serif}
+:root[data-theme=atardecer]{--bg:linear-gradient(170deg,#2b1055,#8e2a7d 55%,#f2784b);--card:#ffffff1f;--ink:#fff;--mute:#f3d6ea;--accent:#ffd166;--on:#2b1055;--key:#ffffff24;--op:#ffffff45;--keyink:#fff;--page:#fff;--radius:20px}
+:root[data-theme=papel]{--bg:#fff;--card:#fff;--ink:#111;--mute:#6b6b6b;--accent:#111;--on:#fff;--key:#f2f2f2;--op:#e2e2e2;--keyink:#111;--page:#444;--radius:999px}
+:root[data-theme=cafe]{--bg:#efe3d0;--card:#fffaf1;--ink:#3b2416;--mute:#87684f;--accent:#a4471f;--on:#fff;--key:#6f4a32;--op:#a4471f;--keyink:#fff4e4;--page:#5c412e;--radius:14px}
+:root[data-theme=neon]{--bg:#000;--card:#0b0b0f;--ink:#f4f4ff;--mute:#8b8ba7;--accent:#c6ff00;--on:#000;--key:#121218;--op:#1b1b24;--keyink:#f4f4ff;--page:#8b8ba7;--radius:10px;--font:ui-monospace,"SF Mono",Menlo,monospace}
+.flag{font-size:24px;margin-right:5px;vertical-align:-2px;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+header{flex-direction:column;align-items:stretch;gap:2px;color:var(--page)}
+header nav{display:flex;justify-content:space-between}
+header button{color:var(--page)!important;padding:6px 2px}
+#status{text-align:center}
+#ref,footer a{color:var(--page)}
+.row{border-radius:var(--radius)}
+#pad button{border-radius:var(--radius);color:var(--keyink)}
+#pad .op{color:var(--keyink)}
+#pad button:active{background:var(--accent);color:var(--on)}
+body,button,input{font-family:var(--font)}
+:root[data-theme=papel] .row{border-color:#ddd}
+:root[data-theme=papel] .row.active{border-color:#111}
+:root[data-theme=neon] #pad .op{color:var(--accent)}
+:root[data-theme=neon] .row.active{box-shadow:0 0 14px var(--accent)}
+#themes button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 8px;text-align:left;border-bottom:1px solid #8884}
+#themes i{width:64px;height:34px;border-radius:8px;border:1px solid #8886;flex:none}
+header{flex-direction:row;align-items:center;justify-content:space-between}
+#status{text-align:left;font-size:13px}
+header button{font-size:22px;padding:2px 6px}
+#favs{display:flex;gap:6px}
+#favs button{flex:1;min-width:0;background:var(--card);border:2px solid transparent;border-radius:var(--radius);padding:4px 0;font-size:13px;font-weight:700;white-space:nowrap}
+#favs button.on{border-color:var(--accent)}
+#favs .flag{font-size:18px;margin-right:3px}
+.code small{font-size:13px}
+.val small{font-size:14px}
+#card{font-size:16px;font-weight:700;text-align:center;color:var(--page)}
+#card:empty{display:none}
+#ref{font-size:14px;display:block;width:100%;line-height:1.35}
+.sheet{height:auto;max-height:88dvh;overflow:auto}
+.sheet label{display:block;font-size:14px;margin-bottom:-4px}
+.sheet input,.sheet select{font:inherit;width:100%;padding:11px;border-radius:12px;border:1px solid #8886;background:#fff;color:#16202a}
+.sheet button{padding:12px;border-radius:12px;background:#e9edf0;color:#16202a;text-align:center}
+.sheet button.main{background:#0b7a63;color:#fff;font-weight:700}
+.sheet p{font-size:14px;line-height:1.4}
+@media (max-height:720px){main{gap:5px}.row{min-height:56px;padding:3px 10px}#favs button{padding:2px 0}#pad{flex-basis:0;flex-grow:5}#pad button{font-size:22px}#ref{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span id="status">Cargando tasas…</span><button id="gear" aria-label="Ajustes">⚙️</button></header>
+<div id="favs"></div>
+<div class="row" data-slot="0"></div>
+<div class="row" data-slot="1"></div>
+<div class="row" data-slot="2"></div>
+<div id="card"></div>
+<button id="ref"></button>
+<div id="pad"></div>
+<footer><span style="font-size:11px;font-weight:600;color:var(--page)">Desarrollada por LianJules · </span><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></footer>
+</main>
+<dialog id="picker">
+<input id="q" placeholder="Buscar moneda o país" autocomplete="off">
+<div id="list"></div>
+<button id="close">Cerrar</button>
+</dialog>
+<dialog id="themes"><strong>Elige un tema</strong><div id="tlist" style="overflow:auto;flex:1"></div><button id="tclose">Cerrar</button></dialog>
+<dialog id="settings" class="sheet"><strong>Ajustes</strong>
+<button id="theme">🎨 Tema</button><button id="calib">💳 Calcular mi tasa con tarjeta</button><button id="mine">✏️ Mi tasa (casa de cambio)</button><button id="refresh">🔄 Actualizar tasas</button><button data-x>Cerrar</button></dialog>
+<dialog id="minedlg" class="sheet"><strong>Mi tasa</strong>
+<label for="mcur">1 USD equivale a</label><select id="mcur"></select><input id="mval" inputmode="decimal" autocomplete="off">
+<p>Déjalo vacío para volver a la tasa de internet.</p><button class="main" id="msave">Guardar</button><button data-x>Cancelar</button></dialog>
+<dialog id="carddlg" class="sheet"><strong>Tasa con tarjeta</strong>
+<p>Usa una compra reciente: cuánto pagaste y cuánto te cobró el banco.</p>
+<label for="ccur">Moneda de la compra</label><select id="ccur"></select>
+<label for="camt">Pagaste</label><input id="camt" inputmode="decimal" placeholder="20" autocomplete="off">
+<label for="ccop">El banco cobró (COP)</label><input id="ccop" inputmode="decimal" placeholder="72.000" autocomplete="off">
+<p id="cmsg"></p><button class="main" id="csave">Calcular y guardar</button><button id="cdel">Quitar</button><button data-x>Cerrar</button></dialog>
+<script>
+const NAMES={MXN:'Peso mexicano',DOP:'Peso dominicano',EUR:'Euro',PEN:'Sol peruano',JPY:'Yen japonés',GBP:'Libra esterlina',CAD:'Dólar canadiense',BRL:'Real brasileño',ARS:'Peso argentino',CLP:'Peso chileno',UYU:'Peso uruguayo',BOB:'Boliviano',PYG:'Guaraní paraguayo',CRC:'Colón costarricense',GTQ:'Quetzal guatemalteco',HNL:'Lempira hondureña',NIO:'Córdoba nicaragüense',AWG:'Florín de Aruba',ANG:'Florín de Curazao',JMD:'Dólar jamaiquino',CHF:'Franco suizo',CNY:'Yuan chino',KRW:'Won surcoreano',HKD:'Dólar de Hong Kong',SGD:'Dólar de Singapur',THB:'Baht tailandés',INR:'Rupia india',AUD:'Dólar australiano',NZD:'Dólar neozelandés',AED:'Dírham (Emiratos)',TRY:'Lira turca',ILS:'Séquel israelí',EGP:'Libra egipcia',MAD:'Dírham marroquí',ZAR:'Rand sudafricano',SEK:'Corona sueca',NOK:'Corona noruega',DKK:'Corona danesa',PLN:'Zloty polaco',CZK:'Corona checa',HUF:'Forinto húngaro'};
+const ALL={COP:'Peso colombiano',USD:'Dólar (EE. UU.)',...NAMES};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let data=load('rates',null), third=load('third','MXN'), active=load('active',0), expr=load('expr',''), mine=load('mine',{}), busy=false, failed=false;
+const $=s=>document.querySelector(s);
+const flag=c=>[...(c==='ANG'?'CW':c.slice(0,2))].map(l=>String.fromCodePoint(127397+l.charCodeAt())).join('');
+const THEMES=[['pasaporte','Pasaporte','#14213d','#d4a53c'],['caribe','Caribe','#7fe0d8','#ff6b57'],['atardecer','Atardecer','#8e2a7d','#f2784b'],['papel','Papel (claro, minimalista)','#ffffff','#111111'],['cafe','Café','#efe3d0','#6f4a32'],['neon','Neón','#000000','#c6ff00']];
+function setTheme(t){document.documentElement.dataset.theme=t;save('theme',t);$('meta[name=theme-color]').content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2];render()}
+const codes=()=>third?['COP','USD',third]:['COP','USD'];
+const rate=c=>c==='USD'?1:(mine[c]||data?.rates?.[c]);
+const fmt=(n,max=2)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:max}).format(n);
+const money=(n,c)=>c==='COP'?fmt(n,0):fmt(n,n!==0&&Math.abs(n)<1?4:2);
+
+// Calculadora con prioridad de × y ÷
+function calc(e){
+  const t=e.match(/\d+\.?\d*|\.\d+|[-+*/]/g)||[];
+  if(t.length&&/^[-+*/]$/.test(t.at(-1)))t.pop();
+  if(!t.length)return 0;
+  if(t[0]==='-')t.splice(0,2,'-'+t[1]);
+  const s=[parseFloat(t[0])];
+  for(let i=1;i<t.length;i+=2){
+    const n=parseFloat(t[i+1]),o=t[i];
+    if(o==='*')s.push(s.pop()*n);else if(o==='/')s.push(n?s.pop()/n:(s.pop(),0));else s.push(o==='-'?-n:n);
+  }
+  return s.reduce((a,b)=>a+b,0);
+}
+const pretty=e=>e.replace(/\d+\.?\d*/g,m=>{const[i,d]=m.split('.');return fmt(+i,0)+(d!==undefined?','+d:'')}).replace(/\*/g,' × ').replace(/\//g,' ÷ ').replace(/\+/g,' + ').replace(/-/g,' − ');
+
+function render(){
+  const cs=codes(),from=rate(cs[active]);
+  const amount=fresh&&origin&&from&&rate(origin.c)?origin.v/rate(origin.c)*from:calc(expr);
+  document.querySelectorAll('.row').forEach((row,i)=>{
+    const c=cs[i];row.style.display=c?'':'none';if(!c){row.innerHTML='<button class="code"></button>';return}
+    const on=i===active,r=rate(c),isOp=/[-+*/]/.test(expr);
+    row.classList.toggle('active',on);
+    let big,small='';
+    if(on){big=isOp?money(amount,c):(expr?pretty(expr):'0');small=isOp?pretty(expr):''}
+    else big=from&&r?money(amount/from*r,c):'—';
+    if(mine[c])small+=(small?' · ':'')+'mi tasa';
+    row.innerHTML=`<button class="code"><span class="flag">${flag(c)}</span>${c}${i===2?' ▾':''}<small>${ALL[c]}</small></button><div class="val"><b>${big}</b><small>${small}</small></div>`;
+    const b=row.querySelector('b');
+    let size=32;while(b.scrollWidth>b.clientWidth&&size>14)b.style.fontSize=(--size)+'px';
+  });
+  extras(amount,from);
+  const line=c=>rate(c)&&rate('COP')?`1 ${c} = ${money(rate('COP')/rate(c),'COP')} COP`:'';
+  $('#ref').textContent=[line('USD'),third&&line(third),third&&rate(third)?`1 USD = ${money(rate(third),third)} ${third}`:''].filter(Boolean).join('  ·  ')+' ✏️';
+  let st='Sin tasas: conéctate una vez';
+  if(data){
+    st='Tasas del '+new Date(data.updated).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    if(!navigator.onLine)st+=' · sin conexión';else if(failed)st+=' · no se pudo actualizar';
+  }
+  const old=data&&Date.now()-data.updated>2592e5;
+  $('#status').textContent=busy?'Actualizando…':(old?'⚠️ Tasas viejas · ':'')+st;
+  $('#status').style.color=old?'#e8910c':'';
+}
+
+async function getJSON(url){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}
+}
+async function refresh(){
+  if(busy||!navigator.onLine){render();return}
+  busy=true;render();
+  try{
+    let next;
+    try{
+      const j=await getJSON('https://open.er-api.com/v6/latest/USD');
+      if(j.result!=='success')throw 0;
+      next={rates:j.rates,updated:j.time_last_update_unix*1000};
+    }catch{
+      const j=await getJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json');
+      next={rates:Object.fromEntries(Object.entries(j.usd).map(([k,v])=>[k.toUpperCase(),v])),updated:Date.parse(j.date)+432e5};
+    }
+    if(!next.rates.COP)throw 0;
+    data={...next,fetched:Date.now()};save('rates',data);failed=false;
+  }catch{failed=true}
+  busy=false;render();
+}
+
+function press(k){
+  const tail=expr.match(/[\d.]*$/)[0];
+  if(k==='C')expr='';
+  else if(k==='⌫')expr=expr.slice(0,-1);
+  else if('+-*/'.includes(k)){if(expr)expr=expr.replace(/[-+*/]$/,'')+k}
+  else if(k==='.'){if(!tail.includes('.'))expr+=tail?'.':'0.'}
+  else if(expr.length<28){
+    if(tail==='0'){if(k!=='000')expr=expr.slice(0,-1)+k}
+    else if(k==='000')expr+=tail?k:'0';
+    else expr+=k;
+  }
+  save('expr',expr);render();
+}
+[['C'],['⌫'],['/','÷'],['*','×'],['7'],['8'],['9'],['-','−'],['4'],['5'],['6'],['+'],['1'],['2'],['3'],['000'],['0',,'wide'],['.',','],['=']].forEach(([k,label,cls])=>{
+  const b=document.createElement('button');
+  b.textContent=label||k;
+  b.className=(cls||'')+('C⌫/*-+='.includes(k)?' op':'');
+  b.onclick=()=>{
+    if(k!=='=')return press(k);
+    const res=calc(expr);if(!isFinite(res)||Math.abs(res)>=1e15)return;
+    expr=String(+res.toFixed(4));if(expr==='0')expr='';save('expr',expr);render();
+  };
+  $('#pad').append(b);
+});
+
+document.querySelectorAll('.row').forEach((row,i)=>row.onclick=e=>{
+  if(i===2&&e.target.closest('.code'))return openPicker();
+  if(i===active)return;
+  const cs=codes(),a=rate(cs[active]),b=rate(cs[i]);
+  if(!fresh||!origin)origin={c:cs[active],v:calc(expr)};
+  if(expr&&a&&b&&rate(origin.c)){const v=origin.v/rate(origin.c)*b;expr=v?String(+v.toFixed(cs[i]==='COP'?0:2)):''}
+  active=i;save('active',i);save('expr',expr);fresh=true;render();
+});
+// Al cambiar de fila, el primer dígito reemplaza el valor convertido
+let fresh=false,origin=null;
+let favs=load('favs',['MXN','DOP','EUR','PEN']), card=load('card',0);
+const base=c=>c==='USD'?1:data?.rates?.[c];
+// acepta 3.500 · 3500 · 19,85 · 19.85
+function num(v){let t=v.trim().replace(/[\s$]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return parseFloat(t)}
+function setThird(c){
+  third=c;save('third',c);
+  if(c&&!favs.includes(c)){favs=[c,...favs].slice(0,4);save('favs',favs)}
+  if(!c&&active===2){active=0;expr='';save('active',0);save('expr','')}
+  render();
+}
+function extras(amount,from){
+  $('#favs').innerHTML=favs.map(c=>`<button data-c="${c}" class="${c===third?'on':''}"><span class="flag">${flag(c)}</span>${c}</button>`).join('')+'<button data-c="+" aria-label="Más monedas">➕</button>';
+  const b=base(codes()[active]),cop=base('COP');
+  $('#card').textContent=card&&amount&&b&&cop&&codes()[active]!=='COP'?`💳 Con tarjeta ≈ $ ${fmt(amount/b*cop*card,0)} COP`:'';
+}
+const basePress=press;
+press=k=>{if(fresh&&/^(\d+|\.)$/.test(k))expr='';fresh=false;basePress(k)};
+
+function list(){
+  const q=$('#q').value.toLowerCase();
+  $('#list').innerHTML=(q?'':'<button data-c=""><b>—</b><span>Ninguna (solo COP y USD)</span></button>')+Object.entries(NAMES).filter(([c,n])=>(c+' '+n).toLowerCase().includes(q)).map(([c,n])=>`<button data-c="${c}"><span class="flag">${flag(c)}</span><b>${c}</b><span>${n}</span></button>`).join('');
+}
+function openPicker(){$('#q').value='';list();$('#picker').showModal();$('#close').focus()}
+$('#q').oninput=list;
+$('#close').onclick=()=>$('#picker').close();
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#picker').close();setThird(b.dataset.c)};
+$('#refresh').onclick=()=>{$('#settings').close();refresh()};
+$('#favs').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.c==='+'?openPicker():setThird(b.dataset.c)};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const open_=id=>{$('#settings').close();$(id).showModal()};
+$('#gear').onclick=()=>$('#settings').showModal();
+const opts=list=>list.map(c=>`<option value="${c}">${flag(c)} ${c}</option>`).join('');
+const showMine=()=>$('#mval').value=mine[$('#mcur').value]?fmt(mine[$('#mcur').value],4):'';
+function openMine(){$('#mcur').innerHTML=opts(['COP',third].filter(c=>c&&c!=='USD'));showMine();open_('#minedlg')}
+$('#mine').onclick=$('#ref').onclick=openMine;
+$('#mcur').onchange=showMine;
+$('#msave').onclick=()=>{const c=$('#mcur').value,n=num($('#mval').value);if(n>0)mine[c]=n;else delete mine[c];save('mine',mine);$('#minedlg').close();render()};
+const pct=f=>`${f>=1?'+':'−'}${fmt(Math.abs(f-1)*100,1)} %`;
+$('#calib').onclick=()=>{$('#ccur').innerHTML=opts([...new Set([third||'USD','USD'])].filter(c=>c!=='COP'));$('#camt').value=$('#ccop').value='';$('#cmsg').textContent=card?`Guardado: ${pct(card)} sobre la tasa de internet.`:'';open_('#carddlg')};
+$('#csave').onclick=()=>{
+  const c=$('#ccur').value,a=num($('#camt').value),cop=num($('#ccop').value),f=cop/(a/base(c)*base('COP'));
+  if(!(a>0&&cop>0&&isFinite(f)))return void($('#cmsg').textContent='Escribe los dos valores.');
+  if(f<.93||f>1.2)return void($('#cmsg').textContent=`La diferencia sale ${pct(f)}, muy rara. Revisa los valores y la moneda.`);
+  card=f;save('card',f);$('#cmsg').textContent=`Listo: ${pct(f)} sobre la tasa de internet.`;render();
+};
+$('#cdel').onclick=()=>{card=0;save('card',0);$('#cmsg').textContent='Quitada.';render()};
+$('#tlist').innerHTML=THEMES.map(([id,n,a,b])=>`<button data-t="${id}"><i style="background:linear-gradient(120deg,${a} 60%,${b} 60%)"></i>${n}</button>`).join('');
+$('#theme').onclick=()=>open_('#themes');
+$('#tclose').onclick=()=>$('#themes').close();
+$('#tlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(b.dataset.t);$('#themes').close()};
+addEventListener('online',refresh);
+addEventListener('offline',render);
+addEventListener('resize',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(data?.fetched||0)>36e5)refresh()});
+setTheme(load('theme','pasaporte'));refresh();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.();
+</script>
+</body>
+</html>
